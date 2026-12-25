@@ -24,7 +24,7 @@ export default function LeasePage() {
 
   return (
     <>
-      <PageHero eyebrow="Lease" title="One monthly rent. Everything included." sub="Insurance, service and GST in one payment. At the end, buy it for a fixed price, upgrade to a new model, or hand it back. Ozotec promises to buy back returned bikes, so our finance partners can charge less." />
+      <PageHero photo="/ozotec/film/street/lg/000.webp" title="One monthly rent. Everything included." sub="Insurance, service and GST in one payment. At the end, buy it for a fixed price, upgrade to a new model, or hand it back. Ozotec promises to buy back returned bikes, so our finance partners can charge less." />
 
       <section className="wrap grid gap-4 py-14 md:grid-cols-3">
         {PRODUCTS.map(({ id, icon: Icon, title, for: who, points }) => (

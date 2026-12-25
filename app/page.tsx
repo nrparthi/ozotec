@@ -1,18 +1,22 @@
 import { T } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Droplets, Factory, PlugZap } from "lucide-react";
-import Showcase from "@/components/Showcase";
+import { ArrowRight } from "lucide-react";
+import BikeFilm from "@/components/experience/BikeFilm";
 import RangeFinder from "@/components/RangeFinder";
 import Savings from "@/components/Savings";
-import AmbientVideo from "@/components/AmbientVideo";
 import ModelCard from "@/components/ModelCard";
 import RiderStories from "@/components/RiderStories";
 import { Reveal, CountUp } from "@/components/Reveal";
 import { MODELS } from "@/lib/data";
 import { DOWN, emi, inr, lease } from "@/lib/money";
 
-const TICKER = ["LiFePO4 cells", "IP67 rated", "6S safety tech", "40 to 240 km", "Made in Coimbatore", "ISO 9001 · 14001", "ARAI certified", "Charge at home", "Lease from one monthly rent"];
+const FACTS = [
+  { big: "LiFePO4", d: "LiFePO4 cells, durable BMS, 6S safety tech." },
+  { big: "IP67", d: "Dust-tight and water-resistant pack." },
+  { to: 10000, unit: "+", d: "vehicles a year capacity" },
+  { to: 70, unit: "%", d: "automated plant, ISO & ARAI certified" },
+];
 
 // Stills from Ozotec's own Flio film: real riders on Tamil Nadu roads.
 const LIFE = [
@@ -25,29 +29,19 @@ const LIFE = [
 export default function Home() {
   const entry = 51500;
   const ways = [
-    { n: "01", t: "Buy", big: inr(entry), small: "starting MRP", d: "Pick any of 21 battery options and pay at the showroom.", href: "/book" },
-    { n: "02", t: "EMI", big: `${inr(emi(entry * (1 - DOWN), 14, 24))}/mo`, small: "from, 10% down", d: "One application. Local finance partners compete to approve you.", href: "/finance" },
-    { n: "03", t: "Lease", big: `${inr(lease(entry, 36).total)}/mo`, small: "from, all-inclusive", d: "Insurance and service included. Buy, upgrade or return at the end.", href: "/lease" },
+    { t: "Buy", big: inr(entry), small: "starting MRP", d: "Pick any of 21 battery options and pay at the showroom.", href: "/book" },
+    { t: "EMI", big: `${inr(emi(entry * (1 - DOWN), 14, 24))}/mo`, small: "from, 10% down", d: "One application. Local finance partners compete to approve you.", href: "/finance" },
+    { t: "Lease", big: `${inr(lease(entry, 36).total)}/mo`, small: "from, all-inclusive", d: "Insurance and service included. Buy, upgrade or return at the end.", href: "/lease" },
   ];
 
   return (
     <>
-      <Showcase />
-
-      {/* ticker */}
-      <div className="overflow-hidden border-y border-line bg-card py-4" aria-hidden>
-        <div className="marquee flex w-max gap-10 whitespace-nowrap">
-          {[...TICKER, ...TICKER].map((t, i) => (
-            <span key={i} className="flex items-center gap-10 font-display text-lg font-semibold text-muted"><T>{t}</T><span className="size-1.5 rounded-full bg-signal" /></span>
-          ))}
-        </div>
-      </div>
+      <BikeFilm first film="street" model="flio-neo" title="Charge at home. Skip the pump." alt="Flio Neo parked on a quiet street in the morning light" />
 
       {/* models */}
       <section className="wrap grid gap-8 py-20 sm:py-28" aria-labelledby="models-h">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div className="grid gap-3">
-            <p className="eyebrow !text-signal"><T>{"The line-up"}</T></p>
             <h2 id="models-h" className="text-4xl font-extrabold sm:text-6xl"><T>{"Five rides. One for every road."}</T></h2>
           </div>
           <Link href="/compare" className="group inline-flex items-center gap-2 font-semibold"><T>{"Compare all"}</T> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
@@ -60,39 +54,23 @@ export default function Home() {
 
       <RangeFinder />
 
-      {/* bento */}
-      <section className="cv-auto wrap grid gap-8 py-20 sm:py-28" aria-labelledby="why-h">
-        <Reveal className="grid gap-3">
-          <p className="eyebrow !text-signal"><T>{"Why Ozotec"}</T></p>
-          <h2 id="why-h" className="max-w-[18ch] text-4xl font-extrabold sm:text-6xl"><T>{"Built safe. Built here. Built to last."}</T></h2>
-        </Reveal>
-        <div className="grid auto-rows-[minmax(180px,auto)] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          <Reveal className="relative col-span-2 row-span-2 overflow-hidden rounded-[2rem] bg-ink text-white">
-            <AmbientVideo src="/ozotec/media/bheem-loop.mp4" poster="/ozotec/bheem-hero-poster.webp" className="opacity-70" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-            <div className="relative grid h-full min-h-[380px] content-end gap-2 p-6 sm:p-8">
-              <p className="eyebrow">Bheem Q7 · MUV</p>
-              <h3 className="max-w-[16ch] text-3xl font-extrabold sm:text-4xl"><T>{"India's toughest all-terrain EV."}</T></h3>
-              <p className="max-w-[44ch] text-white/70"><T>{"295 kg payload. 140 km a charge. Ready for deliveries, vendors and farms."}</T></p>
-              <Link href="/models/bheem-q7" className="mt-2 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-white px-5 font-semibold text-ink"><T>{"Explore Bheem"}</T> <ArrowRight className="size-4" aria-hidden /></Link>
-            </div>
-          </Reveal>
-          <Reveal delay={0.05} className="grid content-between gap-4 rounded-[2rem] bg-signal p-6 text-white">
-            <Factory className="size-8" aria-hidden />
-            <div><p className="font-display text-4xl font-extrabold"><CountUp to={10000} />+</p><p className="text-white/80"><T>{"vehicles a year capacity"}</T></p></div>
-          </Reveal>
-          <Reveal delay={0.1} className="grid content-between gap-4 rounded-[2rem] bg-card p-6 ring-1 ring-line">
-            <ShieldCheck className="size-8 text-signal" aria-hidden />
-            <div><p className="font-display text-2xl font-bold"><T>{"World's safest battery"}</T></p><p className="text-sm text-muted"><T>{"LiFePO4 cells, durable BMS, 6S safety tech."}</T></p></div>
-          </Reveal>
-          <Reveal delay={0.15} className="grid content-between gap-4 rounded-[2rem] bg-card p-6 ring-1 ring-line">
-            <Droplets className="size-8 text-signal" aria-hidden />
-            <div><p className="font-display text-4xl font-extrabold">IP67</p><p className="text-sm text-muted"><T>{"Dust-tight and water-resistant pack."}</T></p></div>
-          </Reveal>
-          <Reveal delay={0.2} className="grid content-between gap-4 rounded-[2rem] bg-navy p-6 text-white">
-            <PlugZap className="size-8 text-volt" aria-hidden />
-            <div><p className="font-display text-4xl font-extrabold"><CountUp to={70} />%</p><p className="text-white/70"><T>{"automated plant, ISO & ARAI certified"}</T></p></div>
-          </Reveal>
+      <BikeFilm film="farm" model="bheem-q7" title="Bheem Q7" text="Built to carry: 295 kg payload and up to 140 km a charge." alt="Bheem Q7 parked on a red-earth farm road beside paddy fields" />
+
+      {/* why */}
+      <section className="cv-auto wrap grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16" aria-labelledby="why-h">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+          <Image src="/ozotec/life/farmer-bheem.jpg" alt="A farmer with his Bheem" fill sizes="(max-width:1024px) 92vw, 45vw" className="object-cover" />
+        </div>
+        <div className="grid gap-8">
+          <h2 id="why-h" className="max-w-[14ch] text-4xl font-extrabold sm:text-6xl"><T>{"Built safe. Built here. Built to last."}</T></h2>
+          <dl className="divide-y divide-line border-y border-line">
+            {FACTS.map((f) => (
+              <div key={f.d} className="grid grid-cols-[8.5rem_1fr] items-baseline gap-4 py-5 sm:grid-cols-[12rem_1fr]">
+                <dt className="font-display text-3xl font-extrabold sm:text-4xl">{f.to ? <><CountUp to={f.to} />{f.unit}</> : f.big}</dt>
+                <dd className="text-muted"><T>{f.d}</T></dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -100,15 +78,13 @@ export default function Home() {
       <section className="cv-auto bg-card py-20 sm:py-28" aria-labelledby="ways-h">
         <div className="wrap grid gap-10">
           <Reveal className="grid gap-3">
-            <p className="eyebrow !text-signal"><T>{"Own it your way"}</T></p>
             <h2 id="ways-h" className="text-4xl font-extrabold sm:text-6xl"><T>{"Buy, EMI or lease."}</T></h2>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-3">
             {ways.map((w, i) => (
               <Reveal key={w.t} delay={i * 0.08}>
                 <Link href={w.href} className="group grid h-full gap-6 rounded-[2rem] bg-bg p-7 ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-signal/50">
-                  <div className="flex items-center justify-between"><span className="num font-display text-sm font-bold text-muted">{w.n}</span><ArrowRight className="size-5 text-muted transition-all group-hover:translate-x-1 group-hover:text-signal" aria-hidden /></div>
-                  <div><h3 className="text-3xl font-extrabold"><T>{w.t}</T></h3><p className="mt-2 text-muted"><T>{w.d}</T></p></div>
+                  <div><h3 className="flex items-center justify-between text-3xl font-extrabold"><T>{w.t}</T><ArrowRight className="size-5 text-muted transition-all group-hover:translate-x-1 group-hover:text-signal" aria-hidden /></h3><p className="mt-2 text-muted"><T>{w.d}</T></p></div>
                   <div><p className="num font-display text-3xl font-extrabold">{w.big}</p><p className="text-xs text-muted"><T>{w.small}</T></p></div>
                 </Link>
               </Reveal>
@@ -121,17 +97,17 @@ export default function Home() {
       {/* savings */}
       <section className="cv-auto wrap grid gap-8 py-20 sm:py-28" aria-labelledby="save-h">
         <Reveal className="grid gap-3">
-          <p className="eyebrow !text-signal"><T>{"Savings calculator"}</T></p>
           <h2 id="save-h" className="max-w-[18ch] text-4xl font-extrabold sm:text-6xl"><T>{"See what you stop spending on petrol."}</T></h2>
         </Reveal>
         <Reveal><Savings /></Reveal>
       </section>
 
+      <BikeFilm still film="porch" model="flio-pro" title="Flio Pro V2" text="Built for everyone. Powered by safety. Priced for India." alt="Flio Pro V2 parked on a home porch at dusk" />
+
       {/* real riders */}
       <section className="cv-auto py-20 sm:py-28" aria-labelledby="life-h">
         <div className="wrap grid gap-10">
           <Reveal className="grid gap-3">
-            <p className="eyebrow !text-signal"><T>{"Real riders, real roads"}</T></p>
             <h2 id="life-h" className="max-w-[18ch] text-4xl font-extrabold sm:text-6xl"><T>{"Built for the way Tamil Nadu rides."}</T></h2>
           </Reveal>
           <div className="grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:gap-4 lg:grid-cols-4">
@@ -154,8 +130,8 @@ export default function Home() {
 
       {/* CTA */}
       <section className="relative isolate overflow-hidden bg-ink text-white">
-        <Image src="/ozotec/life/farmer-sack.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[70%_40%] opacity-80" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
+        <Image src="/ozotec/life/farmer-sack.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[70%_40%]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/50 to-transparent" />
         <div className="wrap relative grid min-h-[480px] items-center gap-8 py-20 lg:grid-cols-2">
           <Reveal className="grid gap-5">
             <h2 className="text-4xl font-extrabold sm:text-6xl"><T>{"Ride it before you decide."}</T></h2>

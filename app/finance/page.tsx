@@ -16,7 +16,7 @@ const RIDER_STEPS = [
 export default function FinancePage() {
   return (
     <>
-      <PageHero eyebrow="Finance" title="One application. Several lenders." sub="Local finance partners compete for your loan, so you get a better rate without visiting three offices." />
+      <PageHero people photo="/ozotec/life/commuter.jpg" title="One application. Several lenders." sub="Local finance partners compete for your loan, so you get a better rate without visiting three offices." />
 
       <section className="wrap grid gap-4 py-14 md:grid-cols-3">
         {RIDER_STEPS.map(({ icon: Icon, t, d }, i) => (

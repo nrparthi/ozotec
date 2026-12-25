@@ -15,10 +15,10 @@ export default function ComparePage() {
   ]);
   return (
     <>
-      <PageHero eyebrow="Compare" title="Every Ozotec, side by side." sub="Swipe the table on your phone. Tap a model to see every battery option." />
+      <PageHero photo="/ozotec/film/farm/lg/000.webp" title="Every Ozotec, side by side." sub="Swipe the table on your phone. Tap a model to see every battery option." />
       <section className="wrap py-14">
         <div className="overflow-x-auto rounded-[2rem] bg-card ring-1 ring-line">
-          <table className="w-full min-w-[860px] text-left text-sm">
+          <table className="w-full min-w-[860px] table-fixed text-left text-sm">
             <thead>
               <tr>
                 <th className="sticky left-0 z-10 w-40 bg-card p-4 align-bottom text-xs uppercase tracking-wider text-muted"><T>{"Model"}</T></th>

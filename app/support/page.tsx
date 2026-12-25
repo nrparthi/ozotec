@@ -16,7 +16,7 @@ export default function SupportPage() {
   const groups = ["Buying", "Riding", "Charging"] as const;
   return (
     <>
-      <PageHero eyebrow="Charging & support" title="Go farther. Charge smarter." />
+      <PageHero photo="/ozotec/film/porch/lg/000.webp" title="Go farther. Charge smarter." />
 
       <section className="wrap grid gap-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {CHARGING.map(({ icon: Icon, t, d }) => (

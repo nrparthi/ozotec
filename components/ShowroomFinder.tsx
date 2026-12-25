@@ -12,10 +12,10 @@ export default function ShowroomFinder() {
   return (
     <form className="grid gap-3 rounded-3xl bg-card p-6 ring-1 ring-line sm:max-w-xl" onSubmit={(e) => { e.preventDefault(); if (ok) setSent(true); }}>
       <label htmlFor="pin" className="text-sm font-semibold"><T>{"Your pincode"}</T></label>
-      <div className="grid grid-cols-[1fr_auto] gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
         <input id="pin" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pin} onChange={(e) => { setPin(e.target.value.replace(/\D/g, "")); setSent(false); }}
           className="num h-14 rounded-2xl bg-bg px-4 text-lg ring-1 ring-line" placeholder="641 659" />
-        <button type="submit" disabled={!ok} className="h-14 cursor-pointer rounded-2xl bg-navy px-5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"><T>{"Find"}</T></button>
+        <button type="submit" disabled={!ok} className="h-14 cursor-pointer whitespace-nowrap rounded-2xl bg-navy px-5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"><T>{"Find"}</T></button>
       </div>
       {sent && (
         <div className="grid gap-3 rounded-2xl bg-card-2 p-4" role="status">

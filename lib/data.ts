@@ -68,6 +68,13 @@ export function pickFor(m: Model, dailyKm: number): Variant {
   return fit ?? m.variants.reduce((a, b) => (a.km > b.km ? a : b));
 }
 
+/** The scooter and battery to suggest for a daily distance: one that covers it with margin first, then the cheapest. */
+export function bestFor(dailyKm: number) {
+  const covers = (v: Variant) => v.km >= dailyKm * 1.25;
+  return MODELS.filter((m) => m.kind === "Scooter").map((m) => ({ m, v: pickFor(m, dailyKm) }))
+    .sort((a, b) => Number(covers(b.v)) - Number(covers(a.v)) || a.v.mrp - b.v.mrp)[0];
+}
+
 // Example partners for the prototype only. Replace with signed lenders.
 export const LENDERS = [
   { name: "Partner A · local NBFC (example)", rate: 14 },

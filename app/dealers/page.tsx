@@ -16,7 +16,7 @@ const WHY = [
 export default function DealersPage() {
   return (
     <>
-      <PageHero eyebrow="Showrooms" title="Find a showroom, or open one." />
+      <PageHero people photo="/ozotec/life/convoy.jpg" title="Find a showroom, or open one." />
 
       <section className="wrap grid gap-4 py-14" aria-labelledby="find-h">
         <h2 id="find-h" className="text-3xl font-bold"><T>{"Find your nearest showroom"}</T></h2>

@@ -2,12 +2,15 @@ import { T } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, FileDown, Box } from "lucide-react";
+import { Check, FileDown } from "lucide-react";
 import VariantPicker from "@/components/VariantPicker";
 import CompareWith from "@/components/CompareWith";
 import { Reveal } from "@/components/Reveal";
 import { MODELS, getModel, maxKm, minPrice } from "@/lib/data";
 import { inr } from "@/lib/money";
+
+// Photo-real scenes made from Ozotec's own bike photos; the other models show the cut-out.
+const SCENES: Record<string, string> = { "flio-neo": "street", "flio-pro": "porch", "bheem-q7": "farm" };
 
 export const generateStaticParams = () => MODELS.map((m) => ({ id: m.id }));
 
@@ -19,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function ModelPage({ params }: { params: Promise<{ id: string }> }) {
   const m = getModel((await params).id);
   if (!m) notFound();
-  const word = m.name.split(" ")[0].toUpperCase();
+  const scene = SCENES[m.id];
   const product = {
     "@context": "https://schema.org", "@type": "Product", name: `Ozotec ${m.name}`, brand: { "@type": "Brand", name: "Ozotec" }, description: m.tagline,
     offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: minPrice(m), highPrice: Math.max(...m.variants.map((v) => v.mrp)), offerCount: m.variants.length },
@@ -29,7 +32,6 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
       <section className="studio-night relative isolate overflow-hidden text-white">
-        <p className="outline-text pointer-events-none absolute inset-x-0 top-24 -z-10 select-none text-center font-display text-[24vw] font-black leading-none tracking-tighter" aria-hidden>{word}</p>
         <div className="wrap grid gap-6 pb-10 pt-28 sm:pt-32">
           <nav aria-label="Models" className="flex gap-1 overflow-x-auto">
             {MODELS.map((x) => (
@@ -37,9 +39,8 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
                 className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${x.id === m.id ? "bg-white text-ink" : "text-white/70 ring-1 ring-white/15 hover:bg-white/10"}`}>{x.name}</Link>
             ))}
           </nav>
-          <div className="grid items-end gap-6 lg:grid-cols-[1fr_1.3fr]">
+          <div className={`grid gap-6 lg:grid-cols-[1fr_1.3fr] ${scene ? "items-center lg:min-h-[64svh]" : "items-end"}`}>
             <Reveal className="grid gap-4">
-              <p className="eyebrow"><T>{m.kind}</T> · <T>Made in Coimbatore</T></p>
               <h1 className="text-5xl font-extrabold leading-[0.95] sm:text-7xl">{m.name}</h1>
               <p className="max-w-[40ch] text-lg text-white/70"><T>{m.tagline}</T></p>
               <dl className="grid max-w-md grid-cols-3 gap-3">
@@ -48,12 +49,18 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
                 ))}
               </dl>
             </Reveal>
-            <div className="relative aspect-[4/3.3]">
+            {scene ? (
+              // phones: a picture under the words; wide screens: "static" lets it fill the whole section behind them
+              <div className="relative -mx-4 aspect-[4/3] lg:static lg:mx-0 lg:aspect-auto">
+                <Image src={`/ozotec/film/${scene}/lg/000.webp`} alt={`${m.name} electric ${m.kind.toLowerCase()}`} fill priority sizes="100vw" className="-z-20 object-cover object-[70%_50%]" />
+                <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/90 via-ink/30 to-transparent lg:block" />
+                <p className="absolute bottom-3 left-4 text-xs text-white/80 lg:left-auto lg:right-4"><T>{"Scene made with AI from a photo of the bike."}</T></p>
+              </div>
+            ) : <div className="relative aspect-[4/3.3]">
               <Image src={m.cut} alt={`${m.name} electric ${m.kind.toLowerCase()}`} fill priority sizes="(max-width:1024px) 92vw, 55vw" className="float object-contain" />
               <div className="absolute bottom-[3%] left-1/2 h-6 w-2/3 -translate-x-1/2 rounded-[50%] bg-black/60 blur-xl" aria-hidden />
-            </div>
+            </div>}
           </div>
-          <p className="flex items-center justify-center gap-2 text-xs text-white/50"><Box className="size-4" aria-hidden /><T>{"360° 3D view arrives when Ozotec shares the CAD model."}</T></p>
         </div>
       </section>
 

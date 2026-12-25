@@ -43,13 +43,8 @@ input[type="range"] { accent-color: var(--color-signal); }
 /* Section eyebrow */
 .eyebrow { font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-signal-2); }
 
-/* Night-studio ground used behind cut-out bikes */
-.studio-night {
-  background:
-    radial-gradient(60% 55% at 50% 58%, rgba(7, 44, 109, 0.95), transparent 70%),
-    radial-gradient(40% 30% at 80% 10%, rgba(224, 59, 59, 0.18), transparent 70%),
-    linear-gradient(180deg, #01163b 0%, #000814 100%);
-}
+/* Plain dark ground used behind cut-out bikes */
+.studio-night { background: linear-gradient(180deg, #0d1729 0%, #000814 100%); }
 .outline-text { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14); }
 
 /* Infinite marquee */
@@ -61,6 +56,10 @@ input[type="range"] { accent-color: var(--color-signal); }
 @keyframes float { 50% { transform: translateY(-10px); } }
 .float { animation: float 6s ease-in-out infinite; }
 
+
+/* Poster page: the first bike rides in once */
+@keyframes ride-in { from { transform: translateX(110vw) rotate(-3deg); } 70% { transform: translateX(-1.5%) rotate(1.2deg); } }
+.ride-in { animation: ride-in 1.3s var(--ease-out-expo) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -77,9 +76,12 @@ html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3 { font-family: var(--
 /* letter-spacing splits Tamil letter clusters apart; long Tamil words may wrap anywhere rather than overflow */
 html[lang="ta"] [class*="tracking-"], html[lang="ta"] .eyebrow { letter-spacing: 0; }
 html[lang="ta"] main, html[lang="ta"] header { overflow-wrap: anywhere; }
+/* narrow heading widths are tuned for English; Tamil words would break inside them (the films set their own) */
+html[lang="ta"] :is(h1, h2)[class*="max-w-"]:not([class*="lang=ta"]) { max-width: none; }
+@media (min-width: 641px) { html[lang="ta"] h2[class*="sm:text-6xl"] { font-size: 2.5rem; } }
 /* Tamil words are long: cap display sizes on phones so headings wrap between words, not inside them */
 @media (max-width: 640px) {
-  html[lang="ta"] h1 { font-size: 2.25rem; }
+  html[lang="ta"] h1 { font-size: 1.8rem; }
   html[lang="ta"] h2:is([class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"]) { font-size: 1.75rem; }
 }
 
