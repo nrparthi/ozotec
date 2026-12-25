@@ -45,6 +45,13 @@ input[type="range"] { accent-color: var(--color-signal); }
 
 /* Plain dark ground used behind cut-out bikes */
 .studio-night { background: linear-gradient(180deg, #0d1729 0%, #000814 100%); }
+/* /original keeps the first design's blue studio glow */
+.original .studio-night {
+  background:
+    radial-gradient(60% 55% at 50% 58%, rgba(7, 44, 109, 0.95), transparent 70%),
+    radial-gradient(40% 30% at 80% 10%, rgba(224, 59, 59, 0.18), transparent 70%),
+    linear-gradient(180deg, #01163b 0%, #000814 100%);
+}
 .outline-text { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14); }
 
 /* Infinite marquee */
