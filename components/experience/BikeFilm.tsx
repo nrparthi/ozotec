@@ -5,10 +5,16 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/rea
 import { T } from "@/lib/i18n";
 import { MODELS, minPrice } from "@/lib/data";
 import { inr } from "@/lib/money";
-import { loadOrder } from "./ScrollFilm";
 
 // First 2.7 s of each clip in film-kit. Never use more of shot-1: up close, the AI drew another maker's logo on the badge.
 const FRAMES = 65;
+
+/** Coarse to fine: every 16th frame first, so the film can be scrubbed early and sharpens as it loads. */
+function loadOrder(total: number, step: number) {
+  const seen = new Set<number>();
+  for (let s = step * 16; s >= step; s /= 2) for (let i = 0; i < total; i += s) seen.add(i);
+  return [...seen];
+}
 
 type Props = { film: "street" | "farm" | "porch"; still?: boolean; model: string; title: string; text?: string; alt: string; first?: boolean };
 

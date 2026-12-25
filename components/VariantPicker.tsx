@@ -55,15 +55,15 @@ export default function VariantPicker({ m }: { m: Model }) {
           <details className="group rounded-2xl bg-card p-4 ring-1 ring-line">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
               <span className="text-sm"><b><T>{"On-road in Tamil Nadu"}</T></b> <span className="text-muted"><T>{"(approx.)"}</T></span></span>
-              <span className="num font-display text-xl font-bold">{inr(o.total)}</span>
+              <span className="num whitespace-nowrap font-display text-xl font-bold">{inr(o.total)}</span>
             </summary>
             <dl className="num mt-3 grid gap-1.5 text-sm">
               <div className="flex justify-between"><dt className="text-muted"><T>{"Ex-showroom (MRP)"}</T></dt><dd>{inr(o.mrp)}</dd></div>
               <div className="flex justify-between"><dt className="text-muted"><T>{"Road tax"}</T></dt><dd className="font-semibold text-volt"><T>{"₹0 · EV exemption till Dec 2027"}</T></dd></div>
               {o.needsRto ? (
                 <>
-                  <div className="flex justify-between"><dt className="text-muted"><T>{"Registration & number plate"}</T></dt><dd>{inr(o.registration)}</dd></div>
-                  <div className="flex justify-between"><dt className="text-muted"><T>{"Insurance (5-yr third party + 1-yr own damage)"}</T></dt><dd>{inr(o.insurance)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-muted"><T>{"Registration & number plate"}</T></dt><dd className="whitespace-nowrap">{inr(o.registration)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-muted"><T>{"Insurance (5-yr third party + 1-yr own damage)"}</T></dt><dd className="whitespace-nowrap">{inr(o.insurance)}</dd></div>
                 </>
               ) : (
                 <div className="flex justify-between"><dt className="text-muted"><T>{"Registration & licence"}</T></dt><dd><T>{"Not needed (25 km/h)"}</T></dd></div>

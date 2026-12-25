@@ -45,28 +45,10 @@ input[type="range"] { accent-color: var(--color-signal); }
 
 /* Plain dark ground used behind cut-out bikes */
 .studio-night { background: linear-gradient(180deg, #0d1729 0%, #000814 100%); }
-/* /original keeps the first design's blue studio glow */
-.original .studio-night {
-  background:
-    radial-gradient(60% 55% at 50% 58%, rgba(7, 44, 109, 0.95), transparent 70%),
-    radial-gradient(40% 30% at 80% 10%, rgba(224, 59, 59, 0.18), transparent 70%),
-    linear-gradient(180deg, #01163b 0%, #000814 100%);
-}
-.outline-text { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14); }
-
-/* Infinite marquee */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee 32s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-
 /* Gentle float for hero bikes */
 @keyframes float { 50% { transform: translateY(-10px); } }
 .float { animation: float 6s ease-in-out infinite; }
 
-
-/* Poster page: the first bike rides in once */
-@keyframes ride-in { from { transform: translateX(110vw) rotate(-3deg); } 70% { transform: translateX(-1.5%) rotate(1.2deg); } }
-.ride-in { animation: ride-in 1.3s var(--ease-out-expo) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
